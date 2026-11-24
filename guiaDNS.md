@@ -64,7 +64,7 @@ dig tecnocampus.cat A
 📸 **Captura:** `captures/01_dig_A.png`
 
 **Anàlisi:**
-- **IP de resposta:** `<IP_OBTINGUDA>` (adreça on resol el nom).
+- **IP de resposta:** `18.172.213.97` (adreça on resol el nom).
 - **TTL:** `<TTL>` segons: temps durant el qual la resposta es pot guardar a la memòria cau abans de tornar a consultar.
 - **Servidor DNS que ha respost:** `<IP_SERVIDOR_DNS>` (línia `SERVER`), normalment el resolver configurat al sistema (`systemd-resolved` o el del NAT).
 
@@ -93,7 +93,7 @@ dig tecnocampus.cat SOA
 #### Comanda 4: resolució inversa
 
 ```bash
-dig -x <IP_OBTINGUDA_COMANDA_1>
+dig -x 18.172.213.97
 ```
 
 📸 **Captura:** `captures/04_dig_x.png`
@@ -139,7 +139,7 @@ exit
 
 📸 **Captura:** `captures/06_nslookup_auth.png`
 
-**Anàlisi:** en consultar directament un servidor autoritatiu, **desapareix** la línia `Non-authoritative answer` (confirmar-ho a la captura). La IP ha de coincidir amb la de la Comanda 5 (`<IP_OBTINGUDA>`), amb la diferència que aquesta resposta ve de la font original de la zona i no d'una memòria cau.
+**Anàlisi:** en consultar directament un servidor autoritatiu, **desapareix** la línia `Non-authoritative answer` (confirmar-ho a la captura). La IP ha de coincidir amb la de la Comanda 5 (`18.172.213.97`), amb la diferència que aquesta resposta ve de la font original de la zona i no d'una memòria cau.
 
 ---
 
