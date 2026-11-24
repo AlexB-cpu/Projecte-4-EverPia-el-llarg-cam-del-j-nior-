@@ -3,8 +3,8 @@
 **Mòdul:** Serveis de xarxa (CFGM SMX)
 **Tema:** Protocol DNS: mapa conceptual i auditoria de resolució de noms (CLI)
 **Client:** Innovació Tecnològica del Maresme S.L.
-**Alumne/a:** `<Cognoms, Nom>`
-**Data:** `<dd/mm/aaaa>`
+**Alumne/a:** `<Cognoms>`, Alex
+**Data:** 24/11/2026
 
 > **Nota d'ús d'aquest document:** els valors entre `<...>` (IPs, TTL, serial, etc.) s'han de substituir pels que doni la vostra màquina virtual en executar les comandes, i cal adjuntar-hi la captura real de cada pas.
 
@@ -18,7 +18,7 @@ Aquest document recull el mapa conceptual sobre el funcionament del DNS i l'audi
 
 ## 2. Fase teòrica: mapa conceptual
 
-![Mapa conceptual DNS](captures/mapa_conceptual_dns.png)
+![alt text](<img/mapa conceptual dns.jpg>)
 
 | Concepte | Idea clau |
 |---|---|
@@ -47,7 +47,7 @@ Entorn: màquina virtual **Zorin OS** amb dues interfícies:
 ip a
 ```
 
-📸 **Captura:** `captures/00_ip_a.png`
+![alt text](<img/Captura de pantalla 2026-11-24 175634.png>)
 
 **Observació:** `enp0s3` rep la configuració per DHCP del NAT de VirtualBox i dona accés a Internet; `enp0s8` té una IP estàtica `<IP_ESTATICA_BRIDGED>` a la xarxa local, necessària per a les proves entre equips (mDNS).
 
@@ -60,13 +60,11 @@ ip a
 ```bash
 dig tecnocampus.cat A
 ```
-
-📸 **Captura:** `captures/01_dig_A.png`
-
+![alt text](<img/Captura de pantalla 2026-11-24 175740.png>)
 **Anàlisi:**
 - **IP de resposta:** `18.172.213.97` (adreça on resol el nom).
 - **TTL:** `<TTL>` segons: temps durant el qual la resposta es pot guardar a la memòria cau abans de tornar a consultar.
-- **Servidor DNS que ha respost:** `<IP_SERVIDOR_DNS>` (línia `SERVER`), normalment el resolver configurat al sistema (`systemd-resolved` o el del NAT).
+- **Servidor DNS que ha respost:** `127.0.0.53` (línia `SERVER`), que és el *stub resolver* local de `systemd-resolved`. Aquest reenvia la consulta al DNS extern configurat a la xarxa NAT.
 
 #### Comanda 2: registre NS
 
@@ -74,21 +72,26 @@ dig tecnocampus.cat A
 dig tecnocampus.cat NS
 ```
 
-📸 **Captura:** `captures/02_dig_NS.png`
+![alt text](<img/Captura de pantalla 2026-11-24 175812.png>)
 
-**Anàlisi:** els servidors de noms **autoritatius** del domini són: `<llista de NS obtinguts>`. Són els que contenen la zona original i poden respondre amb autoritat.
+**Anàlisi:** els servidors de noms **autoritatius** del domini són quatre, i tots pertanyen a **Amazon Route 53** (`awsdns`):
+- `ns-1071.awsdns-05.org.`
+- `ns-1689.awsdns-19.co.uk.`
+- `ns-130.awsdns-16.com.`
+- `ns-535.awsdns-02.net.`
+
+El TTL d'aquests registres NS és de `6434` segons en aquesta captura. Aquest valor va baixant a cada consulta perquè la resposta surt de la memòria cau del resolver local. Són els servidors que contenen la zona original i poden respondre amb autoritat. Estan repartits en quatre TLD diferents (`.org`, `.co.uk`, `.com` i `.net`) per donar redundància.
 
 #### Comanda 3: registre SOA
 
 ```bash
 dig tecnocampus.cat SOA
 ```
-
-📸 **Captura:** `captures/03_dig_SOA.png`
+![alt text](<img/Captura de pantalla 2026-11-24 175800.png>)
 
 **Anàlisi:**
-- **Correu de l'administrador (`rname`):** `<rname>`. Al registre SOA el primer punt substitueix la `@` (p. ex. `admin.exemple.cat.` equival a `admin@exemple.cat`).
-- **Número de sèrie (`serial`):** `<serial>`. Indica la versió de la zona; els servidors secundaris el comparen amb el seu per decidir si cal una transferència de zona.
+- **Correu de l'administrador (`rname`):** `awsdns-hostmaster.amazon.com.` Al registre SOA el primer punt substitueix la `@`, per tant equival a `awsdns-hostmaster@amazon.com` (el contacte d'administració d'Amazon Route 53, que allotja la zona).
+- **Número de sèrie (`serial`):** `1`. En una zona DNS tradicional el serial indica la versió de la zona i els servidors secundaris el comparen amb el seu per decidir si cal una transferència de zona. A Route 53 el valor sol quedar-se a `1` perquè la sincronització entre els seus servidors es gestiona internament.
 
 #### Comanda 4: resolució inversa
 
@@ -96,7 +99,7 @@ dig tecnocampus.cat SOA
 dig -x 18.172.213.97
 ```
 
-📸 **Captura:** `captures/04_dig_x.png`
+![alt text](<img/Captura de pantalla 2026-11-24 180600.png>)
 
 **Anàlisi:** el registre **PTR** associa una IP a un nom dins la zona inversa (`in-addr.arpa`, amb els octets de la IP escrits al revés). La IP introduïda resol a: `<nom_de_domini_obtingut>`. Pot no coincidir amb `tecnocampus.cat`, ja que la zona inversa la gestiona normalment el propietari del bloc d'IPs (el proveïdor o hosting) i no el titular del domini. Si no hi ha registre PTR, cal indicar-ho així.
 
@@ -118,7 +121,7 @@ tecnocampus.cat
 exit
 ```
 
-📸 **Captura:** `captures/05_nslookup_noauth.png`
+📸 **Captura:** ![alt text](<img/Captura de pantalla 2026-11-24 180645.png>)
 
 **Anàlisi:** la resposta és **no autoritativa** (*Non-authoritative answer*) perquè no prové d'un servidor que tingui la zona `tecnocampus.cat` com a pròpia, sinó d'un servidor recursiu que l'ha obtinguda d'un altre servidor o de la seva **memòria cau**.
 
@@ -131,7 +134,7 @@ nslookup
 Dins del prompt `>`:
 
 ```text
-server <PRIMER_NS_OBTINGUT_A_LA_COMANDA_2>
+server ns-1071.awsdns-05.org
 set type=A
 tecnocampus.cat
 exit
@@ -153,12 +156,12 @@ hostname
 
 📸 **Captura:** `captures/07_hostname.png`
 
-Nom d'host obtingut: `<NOM_HOST>`
+Nom d'host obtingut: `alex-VirtualBox`
 
 #### Prova de ping des d'un altre equip
 
 ```bash
-ping <NOM_HOST>.local
+ping alex-VirtualBox.local
 ```
 
 📸 **Captura:** `captures/08_ping_local.png`
@@ -186,4 +189,4 @@ Si no respon, cal comprovar que `avahi-daemon` està actiu a Zorin OS i que ambd
 
 - Documentació `man dig`, `man nslookup` i `man avahi-daemon`.
 - RFC 1034 i 1035 (DNS) i RFC 6762 (Multicast DNS).
-- **Declaració d'ús d'IA generativa:** s'ha utilitzat Claude (Anthropic) com a ajuda per estructurar aquest document `guia.md`. Les execucions, captures i comprovacions a la màquina virtual són del propi alumne/a. `<ajustar aquesta declaració al vostre ús real>`
+- **Declaració d'ús d'IA generativa:** s'ha utilitzat Claude (Anthropic) com a ajuda per estructurar aquest document `guia.md` i Gemini (Google) per generar el mapa conceptual. Les execucions, captures i comprovacions a la màquina virtual són de l'alumne.

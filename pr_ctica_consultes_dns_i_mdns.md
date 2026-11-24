@@ -22,18 +22,7 @@ En aquesta pràctica s'utilitzen les eines `nslookup` i `dig` des del terminal d
 ```bash
 nslookup www.xtec.cat
 ```
-
-**Sortida esperada (omple els valors reals):**
-```console
-alex@alex-VirtualBox:~$ nslookup www.xtec.cat
-Server:         127.0.0.53
-Address:        127.0.0.53#53
-
-Non-authoritative answer:
-Name:   www.xtec.cat
-Address: [IP_de_www.xtec.cat]
-alex@alex-VirtualBox:~$
-```
+![alt text](<img/Captura de pantalla 2026-11-24 170817.png>)
 
 **Observació:** l'avís `Non-authoritative answer` indica que la resposta ve de la memòria cau del resolutor local i no directament del servidor que gestiona el domini.
 
@@ -48,19 +37,7 @@ alex@alex-VirtualBox:~$
 dig @8.8.8.8 NS upf.edu
 ```
 
-**Sortida esperada (omple els valors reals):**
-```console
-alex@alex-VirtualBox:~$ dig @8.8.8.8 NS upf.edu
-
-;; flags: qr rd ra; QUERY: 1, ANSWER: [n], AUTHORITY: 0, ADDITIONAL: 1
-
-;; ANSWER SECTION:
-upf.edu.    [TTL]   IN  NS  ns2.upf.edu.
-upf.edu.    [TTL]   IN  NS  [altre_ns_upf].
-
-;; SERVER: 8.8.8.8#53(8.8.8.8)
-alex@alex-VirtualBox:~$
-```
+![alt text](<img/Captura de pantalla 2026-11-24 170817.png>) ![alt text](<img/Captura de pantalla 2026-11-24 170846.png>) [alt text](pr_ctica_consultes_dns_i_mdns.md)
 
 **Observació:** la resposta no porta el flag `aa`, per tant no és autoritativa. Un dels servidors de noms obtinguts és `ns2.upf.edu`, que s'utilitza als apartats 3 i 5.
 
@@ -75,18 +52,7 @@ alex@alex-VirtualBox:~$
 dig @ns2.upf.edu www.upf.edu
 ```
 
-**Sortida esperada (omple els valors reals):**
-```console
-alex@alex-VirtualBox:~$ dig @ns2.upf.edu www.upf.edu
-
-;; flags: qr aa rd; QUERY: 1, ANSWER: [n], AUTHORITY: [n], ADDITIONAL: [n]
-
-;; ANSWER SECTION:
-www.upf.edu.    [TTL]   IN  A   [IP_de_www.upf.edu]
-
-;; SERVER: [IP_de_ns2.upf.edu]#53(ns2.upf.edu)
-alex@alex-VirtualBox:~$
-```
+![Captura de pantalla de la comanda dig @ns2.upf.edu www.upf.edu](img/Captura%20de%20pantalla%202026-11-24%20170849.png)
 
 **Observació:** ara apareix el flag `aa` (*authoritative answer*), de manera que la resposta ve del servidor responsable del domini `upf.edu`.
 
@@ -101,13 +67,7 @@ alex@alex-VirtualBox:~$
 dig MX upf.edu +short
 ```
 
-**Sortida esperada (omple els valors reals):**
-```console
-alex@alex-VirtualBox:~$ dig MX upf.edu +short
-[prioritat]  [servidor_correu_1].
-[prioritat]  [servidor_correu_2].
-alex@alex-VirtualBox:~$
-```
+![Captura de pantalla de la comanda dig MX upf.edu +short](img/Captura%20de%20pantalla%202026-11-24%20171218.png)
 
 **Observació:** els registres MX indiquen quins servidors reben el correu del domini. El valor numèric és la prioritat: s'utilitza primer el més baix.
 
@@ -122,15 +82,7 @@ alex@alex-VirtualBox:~$
 dig @ns2.upf.edu escolapia.cat
 ```
 
-**Sortida esperada:**
-```console
-alex@alex-VirtualBox:~$ dig @ns2.upf.edu escolapia.cat
-
-;; ->>HEADER<<- opcode: QUERY, status: REFUSED
-;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
-;; WARNING: recursion requested but not available
-alex@alex-VirtualBox:~$
-```
+![alt text](<img/Captura de pantalla 2026-11-24 171312.png>)
 
 **Observació:** el servidor respon `REFUSED` perquè només és autoritatiu per als seus dominis i no accepta consultes recursives per a dominis externs.
 
@@ -145,14 +97,7 @@ alex@alex-VirtualBox:~$
 dig SOA escolapia.cat
 ```
 
-**Sortida esperada (omple els valors reals):**
-```console
-alex@alex-VirtualBox:~$ dig SOA escolapia.cat
-
-;; ANSWER SECTION:
-escolapia.cat.  [TTL]  IN  SOA  [ns_primari]. [correu_admin]. [serial] [refresh] [retry] [expire] [minimum]
-alex@alex-VirtualBox:~$
-```
+![alt text](<img/Captura de pantalla 2026-11-24 171515.png>)
 
 **Observació:** el SOA identifica el servidor de noms primari, el correu de l'administrador i els temps (serial, refresh, retry, expire i TTL negatiu) que controlen la sincronització de la zona.
 
