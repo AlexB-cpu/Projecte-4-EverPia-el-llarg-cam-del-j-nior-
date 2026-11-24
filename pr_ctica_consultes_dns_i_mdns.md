@@ -67,7 +67,7 @@ dig @ns2.upf.edu www.upf.edu
 dig MX upf.edu +short
 ```
 
-![Captura de pantalla de la comanda dig MX upf.edu +short](img/Captura%20de%20pantalla%202026-11-24%20171218.png)
+![alt text](<img/Captura de pantalla 2026-11-24 171218.png>)
 
 **Observació:** els registres MX indiquen quins servidors reben el correu del domini. El valor numèric és la prioritat: s'utilitza primer el més baix.
 
