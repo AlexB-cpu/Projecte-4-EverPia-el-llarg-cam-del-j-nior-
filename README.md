@@ -39,7 +39,7 @@
 | [Tasca04](Tasca04/) | Emmagatzematge redundant: LVM i espais d'emmagatzematge | [Enunciat](https://github.com/SMX-0226SI/NF2AA2-GestioDiscos) | 🔄 En curs |
 | [Tasca05](Tasca05/) | Disaster Recovery Plan: pla de còpies | [Enunciat](https://github.com/SMX-0226SI/NF2AA2-PlaCopies/) | ⏳ Pendent |
 | [Tasca06](Tasca06/) | Administració avançada de servidors Linux | [Enunciat](https://github.com/SMX-SOX/activitats/blob/main/nf1-Linux/UD5/AA1-gestors_web.md) | ⏳ Pendent |
-| [Tasca08](Tasca08/) | Repte RACC: Joves i Mobilitat | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/tasca08-RACC.md) | ⏳ Pendent |
+| [Tasca08](Tasca08/) | Repte RACC: Joves i Mobilitat | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/tasca08-RACC.md) | 🔄 En curs |
 | [Tasca09](Tasca09/) | Instal·lant un servidor de noms | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca09-DNS.md) | ⏳ Pendent |
 | [Tasca10](Tasca10/) | ODS i el sector IT: el costat sostenible d'EverPia | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca10-ODS.md) | ⏳ Pendent |
 
