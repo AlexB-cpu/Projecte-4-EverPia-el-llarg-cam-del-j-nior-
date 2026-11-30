@@ -35,7 +35,7 @@
 |---------|-------|----------|-------|
 | [Tasca01](Tasca01/) | Gestió del projecte amb metodologia Kanban | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca01-Kanban.md) | 🔄 En curs |
 | [Tasca02](Tasca02/) | Git, viatjant pel temps | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca02-Git.md) | ⏳ Pendent |
-| [Tasca03](Tasca03/) | Validació de Git i GitHub | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca03-ValidacioGit.md) | ⏳ Pendent |
+| [Tasca03](Tasca03/) | Validació de Git i GitHub | [Enunciat](https://github.com/SMX-ProjecteIntermodular/Projecte4/blob/main/activitats/Tasca03-ValidacioGit.md) | ✅ Examen realitzat |
 | [Tasca04](Tasca04/) | Emmagatzematge redundant: LVM i espais d'emmagatzematge | [Enunciat](https://github.com/SMX-0226SI/NF2AA2-GestioDiscos) | 🔄 En curs |
 | [Tasca05](Tasca05/) | Disaster Recovery Plan: pla de còpies | [Enunciat](https://github.com/SMX-0226SI/NF2AA2-PlaCopies/) | ⏳ Pendent |
 | [Tasca06](Tasca06/) | Administració avançada de servidors Linux | [Enunciat](https://github.com/SMX-SOX/activitats/blob/main/nf1-Linux/UD5/AA1-gestors_web.md) | ⏳ Pendent |
