@@ -37,8 +37,7 @@ nslookup www.xtec.cat
 dig @8.8.8.8 NS upf.edu
 ```
 
-![alt text](<img/Captura de pantalla 2026-11-24 170817.png>) ![alt text](<img/Captura de pantalla 2026-11-24 170846.png>) [alt text](pr_ctica_consultes_dns_i_mdns.md)
-
+![alt text](<img/Captura de pantalla 2026-11-24 170846.png>)
 **Observació:** la resposta no porta el flag `aa`, per tant no és autoritativa. Un dels servidors de noms obtinguts és `ns2.upf.edu`, que s'utilitza als apartats 3 i 5.
 
 ---
@@ -67,7 +66,7 @@ dig @ns2.upf.edu www.upf.edu
 dig MX upf.edu +short
 ```
 
-![alt text](<img/Captura de pantalla 2026-11-24 171218.png>)
+
 
 **Observació:** els registres MX indiquen quins servidors reben el correu del domini. El valor numèric és la prioritat: s'utilitza primer el més baix.
 
@@ -82,7 +81,7 @@ dig MX upf.edu +short
 dig @ns2.upf.edu escolapia.cat
 ```
 
-![alt text](<img/Captura de pantalla 2026-11-24 171312.png>)
+![alt text](<img/Captura de pantalla 2026-11-24 171255.png>)
 
 **Observació:** el servidor respon `REFUSED` perquè només és autoritatiu per als seus dominis i no accepta consultes recursives per a dominis externs.
 
@@ -97,7 +96,7 @@ dig @ns2.upf.edu escolapia.cat
 dig SOA escolapia.cat
 ```
 
-![alt text](<img/Captura de pantalla 2026-11-24 171515.png>)
+![alt text](<img/Captura de pantalla 2026-11-24 171312.png>)
 
 **Observació:** el SOA identifica el servidor de noms primari, el correu de l'administrador i els temps (serial, refresh, retry, expire i TTL negatiu) que controlen la sincronització de la zona.
 
